@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08130f" />
+    <meta
+      name="description"
+      content="Relay turns two paper prescription flowcharts into an interactive forced-perspective archive and a shared digital pathway for patients and practice teams."
+    />
+    <title>Relay — Prescription pathways, in perspective</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23C8F169'/%3E%3Cpath d='M16 24h28l-8-8M48 40H20l8 8' fill='none' stroke='%2308130F' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-view="perspective">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="topbar" id="topbar">
+      <button class="brand" type="button" data-goto="perspective" aria-label="Relay — open the perspective archive">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 8.5h13l-3.2-3.2M19.5 15.5h-13l3.2 3.2" />
+          </svg>
+        </span>
+        <span class="brand-word">relay<span class="brand-dot">.</span></span>
+        <span class="brand-sub">Rx pathways</span>
+      </button>
+
+      <nav class="nav" aria-label="Primary views">
+        <span class="nav-glider" id="navGlider" aria-hidden="true"></span>
+        <button class="nav-item is-active" type="button" data-view="perspective" aria-current="page">
+          <span class="nav-index">01</span><span>Perspective</span>
+        </button>
+        <button class="nav-item" type="button" data-view="patient">
+          <span class="nav-index">02</span><span>Patient</span>
+        </button>
+        <button class="nav-item" type="button" data-view="practice">
+          <span class="nav-index">03</span><span>Practice</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="sync-chip" title="Patient and practice views share one live record">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span class="sync-text">Shared record</span>
+          <em>live</em>
+        </span>
+        <button class="reset-btn" type="button" data-action="reset-demo" aria-label="Reset demo data" title="Reset demo">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Reset demo</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="view-perspective" class="view view-perspective is-active" aria-label="Perspective archive"></section>
+      <section id="view-patient" class="view view-patient" aria-label="Patient view" aria-hidden="true"></section>
+      <section id="view-practice" class="view view-practice" aria-label="Practice view" aria-hidden="true"></section>
+    </main>
+
+    <div id="modalRoot" hidden></div>
+    <div id="sheetRoot" hidden></div>
+    <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <p style="padding: 24px; color: #f3efe4; background: #08130f; font-family: sans-serif">
+        Relay needs JavaScript for the interactive perspective archive and the shared patient/practice record. Please enable it and reload.
+      </p>
+    </noscript>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
